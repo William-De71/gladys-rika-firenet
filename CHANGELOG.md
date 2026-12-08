@@ -5,7 +5,7 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 follow [Semantic Versioning](https://semver.org/). This file is generated at
 each release from the Conventional Commits: do not edit it by hand.
 
-## [0.1.0] - unreleased
+## [0.1.0] - 2026-12-08
 
 ### Added
 
@@ -15,3 +15,5 @@ each release from the Conventional Commits: do not edit it by hand.
 - Scene action: several heating settings in one command (on/off, operating mode, set point, power).
 - Dashboard widgets: the stove, with on/off and set point buttons, and the pellets burnt per day over two weeks.
 - English, French, German and Spanish.
+
+[0.1.0]: https://github.com/William-De71/gladys-rika-firenet/releases/tag/v0.1.0
