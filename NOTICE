@@ -1,0 +1,19 @@
+Gladys RIKA Firenet integration
+Copyright 2026 William Deren
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It talks to the RIKA Firenet cloud service (www.rika-firenet.com) with the
+account of the user. RIKA, ANIMO, Firenet and MultiAir are trademarks of RIKA
+Innovative Ofentechnik GmbH; this integration is not affiliated with nor
+endorsed by RIKA.
+
+Protocol knowledge
+------------------
+RIKA publishes no API. The routes of the RIKA Firenet web app (/web/login,
+/web/summary, /api/client/<id>/status, /api/client/<id>/controls) and the
+meaning of their fields were learned from the open source integrations
+Fockaert/rika-firenet-custom-component (Home Assistant, MIT) and
+iobroker-community-adapters/ioBroker.rika-firenet (MIT), and from the answers
+of the live login page. Only facts about the protocol were taken; no code and
+no captured data were copied: the test service holds invented values.

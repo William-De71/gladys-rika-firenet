@@ -1,0 +1,494 @@
+{
+  "devices": {
+    "ext:test-integration:stove:84512": {
+      "external_id": "ext:test-integration:stove:84512",
+      "should_poll": false,
+      "params": ["RIKA_STOVE_ID"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:stove:84512:mode",
+          "category": "thermostat",
+          "type": "mode",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:stove:84512:target_temperature",
+          "category": "thermostat",
+          "type": "target-temperature",
+          "unit": "celsius",
+          "min": 14,
+          "max": 28,
+          "step": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:stove:84512:operating_state",
+          "category": "thermostat",
+          "type": "operating-state",
+          "min": 0,
+          "max": 1,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:stove:84512:operating_mode",
+          "category": "text",
+          "type": "select",
+          "min": 0,
+          "max": 0,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": ["manual", "auto", "comfort"]
+        },
+        {
+          "external_id": "ext:test-integration:stove:84512:heating_power",
+          "category": "text",
+          "type": "select",
+          "min": 0,
+          "max": 0,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": ["30", "40", "50", "60", "70", "80", "90", "100"]
+        },
+        {
+          "external_id": "ext:test-integration:stove:84512:schedule",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:stove:84512:room_temperature",
+          "category": "temperature-sensor",
+          "type": "decimal",
+          "unit": "celsius",
+          "min": -20,
+          "max": 60,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:stove:84512:flame_temperature",
+          "category": "temperature-sensor",
+          "type": "probe",
+          "unit": "celsius",
+          "min": 0,
+          "max": 1200,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:stove:84512:status",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:stove:84512:error",
+          "category": "unknown",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:stove:84512:pellets_total",
+          "category": "counter-sensor",
+          "type": "integer",
+          "min": 0,
+          "max": 10000000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:stove:84512:pellet_hours",
+          "category": "duration",
+          "type": "integer",
+          "unit": "hours",
+          "min": 0,
+          "max": 1000000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:stove:84512:frost_protection",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:stove:84512:fan1",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:stove:84512:fan1_level",
+          "category": "text",
+          "type": "select",
+          "min": 0,
+          "max": 0,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": ["0", "1", "2", "3", "4", "5"]
+        },
+        {
+          "external_id": "ext:test-integration:stove:84512:fan2",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:stove:84512:fan2_level",
+          "category": "text",
+          "type": "select",
+          "min": 0,
+          "max": 0,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": ["0", "1", "2", "3", "4", "5"]
+        }
+      ]
+    },
+    "ext:test-integration:stove:90217": {
+      "external_id": "ext:test-integration:stove:90217",
+      "should_poll": false,
+      "params": ["RIKA_STOVE_ID"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:stove:90217:mode",
+          "category": "thermostat",
+          "type": "mode",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:stove:90217:target_temperature",
+          "category": "thermostat",
+          "type": "target-temperature",
+          "unit": "celsius",
+          "min": 14,
+          "max": 28,
+          "step": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:stove:90217:operating_state",
+          "category": "thermostat",
+          "type": "operating-state",
+          "min": 0,
+          "max": 1,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:stove:90217:operating_mode",
+          "category": "text",
+          "type": "select",
+          "min": 0,
+          "max": 0,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": ["manual", "auto", "comfort"]
+        },
+        {
+          "external_id": "ext:test-integration:stove:90217:heating_power",
+          "category": "text",
+          "type": "select",
+          "min": 0,
+          "max": 0,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": ["30", "40", "50", "60", "70", "80", "90", "100"]
+        },
+        {
+          "external_id": "ext:test-integration:stove:90217:schedule",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:stove:90217:room_temperature",
+          "category": "temperature-sensor",
+          "type": "decimal",
+          "unit": "celsius",
+          "min": -20,
+          "max": 60,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:stove:90217:flame_temperature",
+          "category": "temperature-sensor",
+          "type": "probe",
+          "unit": "celsius",
+          "min": 0,
+          "max": 1200,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:stove:90217:status",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:stove:90217:error",
+          "category": "unknown",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:stove:90217:pellets_total",
+          "category": "counter-sensor",
+          "type": "integer",
+          "min": 0,
+          "max": 10000000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:stove:90217:pellet_hours",
+          "category": "duration",
+          "type": "integer",
+          "unit": "hours",
+          "min": 0,
+          "max": 1000000,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        }
+      ]
+    }
+  },
+  "manifest": {
+    "config_schema": [
+      {
+        "key": "intro",
+        "type": "section"
+      },
+      {
+        "key": "email",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "type": "secret"
+      },
+      {
+        "key": "refresh_seconds",
+        "type": "number"
+      },
+      {
+        "key": "language",
+        "type": "select"
+      }
+    ],
+    "config_options": {
+      "language": ["auto", "en", "fr", "de", "es"]
+    },
+    "actions": ["test_connection"],
+    "widgets": [
+      {
+        "key": "stove",
+        "settings": ["device"]
+      },
+      {
+        "key": "pellets",
+        "settings": ["device"]
+      }
+    ],
+    "widget_actions": ["switch_on", "switch_off", "target_down", "target_up"],
+    "scene_triggers": [
+      {
+        "key": "state_changed",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "state",
+            "options": [
+              "off",
+              "standby",
+              "external_request",
+              "ignition",
+              "starting_up",
+              "running",
+              "cleaning",
+              "big_cleaning",
+              "burn_off",
+              "split_log_check",
+              "split_log",
+              "frost_protection",
+              "unknown"
+            ]
+          }
+        ],
+        "variables": [
+          {
+            "key": "device_name",
+            "type": "string"
+          },
+          {
+            "key": "state",
+            "type": "string"
+          },
+          {
+            "key": "previous_state",
+            "type": "string"
+          },
+          {
+            "key": "state_label",
+            "type": "string"
+          },
+          {
+            "key": "burning",
+            "type": "boolean"
+          }
+        ]
+      },
+      {
+        "key": "error_changed",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "state",
+            "options": ["raised", "cleared"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "device_name",
+            "type": "string"
+          },
+          {
+            "key": "state",
+            "type": "string"
+          },
+          {
+            "key": "error_code",
+            "type": "number"
+          },
+          {
+            "key": "error_sub_code",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "key": "connection_changed",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "state",
+            "options": ["lost", "back"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "device_name",
+            "type": "string"
+          },
+          {
+            "key": "state",
+            "type": "string"
+          },
+          {
+            "key": "error",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "scene_actions": [
+      {
+        "key": "set_heating",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "power",
+            "options": ["keep", "on", "off"]
+          },
+          {
+            "key": "operating_mode",
+            "options": ["manual", "auto", "comfort"]
+          },
+          {
+            "key": "target_temperature",
+            "options": []
+          },
+          {
+            "key": "heating_power",
+            "options": []
+          }
+        ],
+        "outputs": []
+      }
+    ]
+  }
+}

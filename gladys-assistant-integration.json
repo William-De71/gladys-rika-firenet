@@ -1,0 +1,876 @@
+{
+  "manifest_version": 1,
+  "type": "device",
+  "name": "RIKA Firenet",
+  "description": {
+    "en": "RIKA and ANIMO pellet stoves via RIKA Firenet: on/off, set point, state, pellets.",
+    "fr": "Poêles à granulés RIKA et ANIMO via RIKA Firenet : marche, consigne, état, granulés.",
+    "de": "RIKA- und ANIMO-Pelletöfen über RIKA Firenet: Ein/Aus, Soll, Zustand, Pellets.",
+    "es": "Estufas de pellets RIKA y ANIMO con RIKA Firenet: encendido, consigna, estado, pellets."
+  },
+  "version": "0.1.0",
+  "docker_image": "ghcr.io/william-de71/gladys-rika-firenet:0.1.0",
+  "gladys_version": ">=5.3.0",
+  "categories": ["climate", "energy"],
+  "keywords": [
+    "RIKA",
+    "ANIMO",
+    "Firenet",
+    "pellet stove",
+    "poêle à granulés",
+    "Pelletofen",
+    "estufa de pellets",
+    "MultiAir",
+    "granulés",
+    "Pellets"
+  ],
+  "cover_image": "https://raw.githubusercontent.com/William-De71/gladys-rika-firenet/main/cover.jpg",
+  "transports": ["cloud"],
+  "config_schema": [
+    {
+      "key": "intro",
+      "type": "section",
+      "label": {
+        "en": "RIKA Firenet",
+        "fr": "RIKA Firenet",
+        "de": "RIKA Firenet",
+        "es": "RIKA Firenet"
+      },
+      "description": {
+        "en": "Gladys reads and drives your RIKA or ANIMO stoves through the RIKA Firenet cloud, with the account of the RIKA Firenet app (www.rika-firenet.com). Your stove needs its Firenet module, connected to the internet. Then run a scan in Discovery and add your stoves.",
+        "fr": "Gladys lit et pilote vos poêles RIKA ou ANIMO par le cloud RIKA Firenet, avec le compte de l’application RIKA Firenet (www.rika-firenet.com). Le poêle doit avoir son module Firenet, connecté à Internet. Lancez ensuite une recherche dans Découverte et ajoutez vos poêles.",
+        "de": "Gladys liest und steuert Ihre RIKA- oder ANIMO-Öfen über die RIKA-Firenet-Cloud, mit dem Konto der RIKA-Firenet-App (www.rika-firenet.com). Der Ofen braucht sein Firenet-Modul mit Internetverbindung. Starten Sie danach eine Suche unter Erkennung und fügen Sie Ihre Öfen hinzu.",
+        "es": "Gladys lee y controla sus estufas RIKA o ANIMO a través de la nube RIKA Firenet, con la cuenta de la aplicación RIKA Firenet (www.rika-firenet.com). La estufa necesita su módulo Firenet conectado a Internet. Después, lance una búsqueda en Descubrimiento y añada sus estufas."
+      },
+      "links": [
+        {
+          "url": "https://www.rika-firenet.com/",
+          "label": {
+            "en": "RIKA Firenet",
+            "fr": "RIKA Firenet",
+            "de": "RIKA Firenet",
+            "es": "RIKA Firenet"
+          }
+        },
+        {
+          "url": "https://github.com/William-De71/gladys-rika-firenet/blob/main/docs/en.md",
+          "label": {
+            "en": "Integration documentation",
+            "fr": "Documentation de l’intégration",
+            "de": "Dokumentation der Integration",
+            "es": "Documentación de la integración"
+          }
+        }
+      ]
+    },
+    {
+      "key": "email",
+      "type": "string",
+      "required": true,
+      "label": {
+        "en": "RIKA Firenet email",
+        "fr": "E-mail RIKA Firenet",
+        "de": "RIKA-Firenet-E-Mail",
+        "es": "Correo de RIKA Firenet"
+      },
+      "placeholder": {
+        "en": "you@example.com",
+        "fr": "vous@exemple.fr",
+        "de": "sie@beispiel.de",
+        "es": "usted@ejemplo.es"
+      },
+      "description": {
+        "en": "The email you log in to the RIKA Firenet app with.",
+        "fr": "L’e-mail de connexion à l’application RIKA Firenet.",
+        "de": "Die E-Mail-Adresse, mit der Sie sich in der RIKA-Firenet-App anmelden.",
+        "es": "El correo con el que entra en la aplicación RIKA Firenet."
+      }
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "required": true,
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "description": {
+        "en": "Kept by Gladys and sent only to RIKA Firenet.",
+        "fr": "Conservé par Gladys et envoyé seulement à RIKA Firenet.",
+        "de": "Von Gladys gespeichert und nur an RIKA Firenet gesendet.",
+        "es": "Gladys lo guarda y solo lo envía a RIKA Firenet."
+      }
+    },
+    {
+      "key": "refresh_seconds",
+      "type": "number",
+      "default": 60,
+      "min": 30,
+      "max": 600,
+      "label": {
+        "en": "Reading interval (seconds)",
+        "fr": "Intervalle de lecture (secondes)",
+        "de": "Leseintervall (Sekunden)",
+        "es": "Intervalo de lectura (segundos)"
+      },
+      "description": {
+        "en": "How often Gladys reads the stoves from RIKA Firenet: 30 to 600 seconds.",
+        "fr": "La fréquence de lecture des poêles dans RIKA Firenet : 30 à 600 secondes.",
+        "de": "Wie oft Gladys die Öfen bei RIKA Firenet liest: 30 bis 600 Sekunden.",
+        "es": "Cada cuánto lee Gladys las estufas en RIKA Firenet: de 30 a 600 segundos."
+      }
+    },
+    {
+      "key": "language",
+      "type": "select",
+      "default": "auto",
+      "label": {
+        "en": "Language of the texts",
+        "fr": "Langue des textes",
+        "de": "Sprache der Texte",
+        "es": "Idioma de los textos"
+      },
+      "description": {
+        "en": "Feature names and states. Automatic: the language of your dashboard.",
+        "fr": "Noms des fonctionnalités et états. Automatique : la langue de votre tableau de bord.",
+        "de": "Namen der Funktionen und Zustände. Automatisch: die Sprache Ihres Dashboards.",
+        "es": "Nombres de las funciones y estados. Automático: el idioma de su panel."
+      },
+      "options": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic",
+            "fr": "Automatique",
+            "de": "Automatisch",
+            "es": "Automático"
+          }
+        },
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "fr": "Anglais",
+            "de": "Englisch",
+            "es": "Inglés"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "French",
+            "fr": "Français",
+            "de": "Französisch",
+            "es": "Francés"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "German",
+            "fr": "Allemand",
+            "de": "Deutsch",
+            "es": "Alemán"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "en": "Spanish",
+            "fr": "Espagnol",
+            "de": "Spanisch",
+            "es": "Español"
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "key": "test_connection",
+      "timeout_seconds": 60,
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "description": {
+        "en": "Logs in to RIKA Firenet, reads your stoves and shows what Gladys sees.",
+        "fr": "Se connecte à RIKA Firenet, lit vos poêles et montre ce que Gladys voit.",
+        "de": "Meldet sich bei RIKA Firenet an, liest Ihre Öfen und zeigt, was Gladys sieht.",
+        "es": "Entra en RIKA Firenet, lee sus estufas y muestra lo que ve Gladys."
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "key": "stove",
+      "icon": "thermometer",
+      "label": {
+        "en": "Pellet stove",
+        "fr": "Poêle à granulés",
+        "de": "Pelletofen",
+        "es": "Estufa de pellets"
+      },
+      "description": {
+        "en": "Room, set point, flame, power and state, with on/off and set point buttons.",
+        "fr": "Pièce, consigne, flamme, puissance et état, avec boutons marche/arrêt et consigne.",
+        "de": "Raum, Soll, Flamme, Leistung und Zustand, mit Tasten für Ein/Aus und Solltemperatur.",
+        "es": "Estancia, consigna, llama, potencia y estado, con botones de encendido y consigna."
+      },
+      "settings": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Stove",
+            "fr": "Poêle",
+            "de": "Ofen",
+            "es": "Estufa"
+          },
+          "description": {
+            "en": "A RIKA stove created in Gladys; the first one when empty.",
+            "fr": "Un poêle RIKA créé dans Gladys ; le premier si vide.",
+            "de": "Ein in Gladys angelegter RIKA-Ofen; der erste, wenn leer.",
+            "es": "Una estufa RIKA creada en Gladys; la primera si está vacío."
+          }
+        }
+      ]
+    },
+    {
+      "key": "pellets",
+      "icon": "bar-chart-2",
+      "label": {
+        "en": "Pellets burnt",
+        "fr": "Granulés brûlés",
+        "de": "Verbrannte Pellets",
+        "es": "Pellets quemados"
+      },
+      "description": {
+        "en": "Pellets burnt each day for two weeks, today, the 7-day average and the pellet hours.",
+        "fr": "Granulés brûlés chaque jour sur deux semaines, aujourd’hui, la moyenne sur 7 jours et les heures.",
+        "de": "Verbrannte Pellets pro Tag über zwei Wochen, heute, das 7-Tage-Mittel und die Betriebsstunden.",
+        "es": "Pellets quemados cada día durante dos semanas, hoy, la media de 7 días y las horas."
+      },
+      "settings": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Stove",
+            "fr": "Poêle",
+            "de": "Ofen",
+            "es": "Estufa"
+          },
+          "description": {
+            "en": "A RIKA stove created in Gladys; the first one when empty.",
+            "fr": "Un poêle RIKA créé dans Gladys ; le premier si vide.",
+            "de": "Ein in Gladys angelegter RIKA-Ofen; der erste, wenn leer.",
+            "es": "Una estufa RIKA creada en Gladys; la primera si está vacío."
+          }
+        }
+      ]
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "state_changed",
+      "label": {
+        "en": "RIKA: stove state changed",
+        "fr": "RIKA : état du poêle changé",
+        "de": "RIKA: Ofenzustand geändert",
+        "es": "RIKA: estado de la estufa cambiado"
+      },
+      "description": {
+        "en": "The stove changes state: ignition, running, cleaning, burning off, standby, off, frost protection… Not for a change Gladys made in the last 2 minutes.",
+        "fr": "Le poêle change d’état : allumage, chauffe, nettoyage, extinction, veille, arrêt, hors-gel… Pas pour un changement fait par Gladys dans les 2 dernières minutes.",
+        "de": "Der Ofen wechselt den Zustand: Zündung, Heizbetrieb, Reinigung, Ausbrand, Bereitschaft, Aus, Frostschutz… Nicht für eine Änderung durch Gladys in den letzten 2 Minuten.",
+        "es": "La estufa cambia de estado: encendido, calentando, limpieza, apagándose, espera, apagada, antiheladas… No para un cambio hecho por Gladys en los 2 últimos minutos."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Stove",
+            "fr": "Poêle",
+            "de": "Ofen",
+            "es": "Estufa"
+          },
+          "description": {
+            "en": "Leave empty for any RIKA stove.",
+            "fr": "Laissez vide pour tout poêle RIKA.",
+            "de": "Leer lassen für jeden RIKA-Ofen.",
+            "es": "Déjelo vacío para cualquier estufa RIKA."
+          }
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
+          "description": {
+            "en": "Leave empty for any state.",
+            "fr": "Laissez vide pour tout état.",
+            "de": "Leer lassen für jeden Zustand.",
+            "es": "Déjelo vacío para cualquier estado."
+          },
+          "options": [
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Arrêté",
+                "de": "Aus",
+                "es": "Apagada"
+              }
+            },
+            {
+              "value": "standby",
+              "label": {
+                "en": "Standby",
+                "fr": "En veille",
+                "de": "Bereitschaft",
+                "es": "En espera"
+              }
+            },
+            {
+              "value": "external_request",
+              "label": {
+                "en": "Waiting for the thermostat",
+                "fr": "En attente du thermostat",
+                "de": "Wartet auf den Thermostat",
+                "es": "Esperando al termostato"
+              }
+            },
+            {
+              "value": "ignition",
+              "label": {
+                "en": "Ignition",
+                "fr": "Allumage",
+                "de": "Zündung",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "starting_up",
+              "label": {
+                "en": "Starting up",
+                "fr": "Démarrage",
+                "de": "Anlaufphase",
+                "es": "Arranque"
+              }
+            },
+            {
+              "value": "running",
+              "label": {
+                "en": "Running",
+                "fr": "En chauffe",
+                "de": "Heizbetrieb",
+                "es": "Calentando"
+              }
+            },
+            {
+              "value": "cleaning",
+              "label": {
+                "en": "Cleaning",
+                "fr": "Nettoyage",
+                "de": "Reinigung",
+                "es": "Limpieza"
+              }
+            },
+            {
+              "value": "big_cleaning",
+              "label": {
+                "en": "Full cleaning",
+                "fr": "Grand nettoyage",
+                "de": "Große Reinigung",
+                "es": "Limpieza completa"
+              }
+            },
+            {
+              "value": "burn_off",
+              "label": {
+                "en": "Burning off",
+                "fr": "Extinction",
+                "de": "Ausbrand",
+                "es": "Apagándose"
+              }
+            },
+            {
+              "value": "split_log_check",
+              "label": {
+                "en": "Log mode check",
+                "fr": "Contrôle du mode bûches",
+                "de": "Prüfung Scheitholzbetrieb",
+                "es": "Control del modo leña"
+              }
+            },
+            {
+              "value": "split_log",
+              "label": {
+                "en": "Log mode",
+                "fr": "Mode bûches",
+                "de": "Scheitholzbetrieb",
+                "es": "Modo leña"
+              }
+            },
+            {
+              "value": "frost_protection",
+              "label": {
+                "en": "Frost protection",
+                "fr": "Hors-gel",
+                "de": "Frostschutz",
+                "es": "Antiheladas"
+              }
+            },
+            {
+              "value": "unknown",
+              "label": {
+                "en": "Unknown",
+                "fr": "Inconnu",
+                "de": "Unbekannt",
+                "es": "Desconocido"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Stove name",
+            "fr": "Nom du poêle",
+            "de": "Name des Ofens",
+            "es": "Nombre de la estufa"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          }
+        },
+        {
+          "key": "previous_state",
+          "type": "string",
+          "label": {
+            "en": "Previous state",
+            "fr": "État précédent",
+            "de": "Vorheriger Zustand",
+            "es": "Estado anterior"
+          }
+        },
+        {
+          "key": "state_label",
+          "type": "string",
+          "label": {
+            "en": "New state, in words",
+            "fr": "Nouvel état, en clair",
+            "de": "Neuer Zustand, im Klartext",
+            "es": "Nuevo estado, en palabras"
+          }
+        },
+        {
+          "key": "burning",
+          "type": "boolean",
+          "label": {
+            "en": "Fire burning",
+            "fr": "Feu allumé",
+            "de": "Feuer brennt",
+            "es": "Fuego encendido"
+          }
+        }
+      ]
+    },
+    {
+      "key": "error_changed",
+      "label": {
+        "en": "RIKA: stove error",
+        "fr": "RIKA : erreur du poêle",
+        "de": "RIKA: Ofenfehler",
+        "es": "RIKA: error de la estufa"
+      },
+      "description": {
+        "en": "The stove reports an error (raised, with its code) or no longer does (cleared).",
+        "fr": "Le poêle signale une erreur (apparue, avec son code) ou n’en signale plus (disparue).",
+        "de": "Der Ofen meldet einen Fehler (aufgetreten, mit Code) oder nicht mehr (behoben).",
+        "es": "La estufa indica un error (aparecido, con su código) o deja de indicarlo (resuelto)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Stove",
+            "fr": "Poêle",
+            "de": "Ofen",
+            "es": "Estufa"
+          },
+          "description": {
+            "en": "Leave empty for any RIKA stove.",
+            "fr": "Laissez vide pour tout poêle RIKA.",
+            "de": "Leer lassen für jeden RIKA-Ofen.",
+            "es": "Déjelo vacío para cualquier estufa RIKA."
+          }
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Change",
+            "fr": "Changement",
+            "de": "Änderung",
+            "es": "Cambio"
+          },
+          "description": {
+            "en": "Leave empty for both.",
+            "fr": "Laissez vide pour les deux.",
+            "de": "Leer lassen für beide.",
+            "es": "Déjelo vacío para ambos."
+          },
+          "options": [
+            {
+              "value": "raised",
+              "label": {
+                "en": "Error raised",
+                "fr": "Erreur apparue",
+                "de": "Fehler aufgetreten",
+                "es": "Error aparecido"
+              }
+            },
+            {
+              "value": "cleared",
+              "label": {
+                "en": "Error cleared",
+                "fr": "Erreur disparue",
+                "de": "Fehler behoben",
+                "es": "Error resuelto"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Stove name",
+            "fr": "Nom du poêle",
+            "de": "Name des Ofens",
+            "es": "Nombre de la estufa"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "Change",
+            "fr": "Changement",
+            "de": "Änderung",
+            "es": "Cambio"
+          }
+        },
+        {
+          "key": "error_code",
+          "type": "number",
+          "label": {
+            "en": "Error code",
+            "fr": "Code d’erreur",
+            "de": "Fehlercode",
+            "es": "Código de error"
+          }
+        },
+        {
+          "key": "error_sub_code",
+          "type": "number",
+          "label": {
+            "en": "Error sub-code",
+            "fr": "Sous-code d’erreur",
+            "de": "Fehler-Untercode",
+            "es": "Subcódigo de error"
+          }
+        }
+      ]
+    },
+    {
+      "key": "connection_changed",
+      "label": {
+        "en": "RIKA: stove offline or back",
+        "fr": "RIKA : poêle hors ligne ou revenu",
+        "de": "RIKA: Ofen offline oder zurück",
+        "es": "RIKA: estufa sin conexión o de vuelta"
+      },
+      "description": {
+        "en": "The stove has not spoken to RIKA Firenet for 10 minutes, or RIKA Firenet does not answer (lost), or it is back.",
+        "fr": "Le poêle ne parle plus à RIKA Firenet depuis 10 minutes, ou RIKA Firenet ne répond plus (perdu), ou il est revenu.",
+        "de": "Der Ofen hat sich seit 10 Minuten nicht bei RIKA Firenet gemeldet oder RIKA Firenet antwortet nicht (verloren), oder er ist zurück.",
+        "es": "La estufa no habla con RIKA Firenet desde hace 10 minutos, o RIKA Firenet no responde (perdida), o ha vuelto."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Stove",
+            "fr": "Poêle",
+            "de": "Ofen",
+            "es": "Estufa"
+          },
+          "description": {
+            "en": "Leave empty for any RIKA stove.",
+            "fr": "Laissez vide pour tout poêle RIKA.",
+            "de": "Leer lassen für jeden RIKA-Ofen.",
+            "es": "Déjelo vacío para cualquier estufa RIKA."
+          }
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Change",
+            "fr": "Changement",
+            "de": "Änderung",
+            "es": "Cambio"
+          },
+          "description": {
+            "en": "Leave empty for both.",
+            "fr": "Laissez vide pour les deux.",
+            "de": "Leer lassen für beide.",
+            "es": "Déjelo vacío para ambos."
+          },
+          "options": [
+            {
+              "value": "lost",
+              "label": {
+                "en": "Lost",
+                "fr": "Perdu",
+                "de": "Verloren",
+                "es": "Perdida"
+              }
+            },
+            {
+              "value": "back",
+              "label": {
+                "en": "Back",
+                "fr": "Revenu",
+                "de": "Zurück",
+                "es": "De vuelta"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Stove name",
+            "fr": "Nom du poêle",
+            "de": "Name des Ofens",
+            "es": "Nombre de la estufa"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "Change",
+            "fr": "Changement",
+            "de": "Änderung",
+            "es": "Cambio"
+          }
+        },
+        {
+          "key": "error",
+          "type": "string",
+          "label": {
+            "en": "Error",
+            "fr": "Erreur",
+            "de": "Fehler",
+            "es": "Error"
+          }
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "set_heating",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "RIKA: set the heating",
+        "fr": "RIKA : régler le chauffage",
+        "de": "RIKA: Heizung einstellen",
+        "es": "RIKA: ajustar la calefacción"
+      },
+      "description": {
+        "en": "Changes several settings of a stove in one command; an empty field keeps its value.",
+        "fr": "Change plusieurs réglages d’un poêle en une commande ; un champ vide garde sa valeur.",
+        "de": "Ändert mehrere Einstellungen eines Ofens in einem Befehl; ein leeres Feld behält seinen Wert.",
+        "es": "Cambia varios ajustes de una estufa en una orden; un campo vacío conserva su valor."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": true,
+          "label": {
+            "en": "Stove",
+            "fr": "Poêle",
+            "de": "Ofen",
+            "es": "Estufa"
+          }
+        },
+        {
+          "key": "power",
+          "type": "select",
+          "required": false,
+          "default": "keep",
+          "label": {
+            "en": "On / off",
+            "fr": "Marche / arrêt",
+            "de": "Ein / Aus",
+            "es": "Encendido / apagado"
+          },
+          "options": [
+            {
+              "value": "keep",
+              "label": {
+                "en": "Unchanged",
+                "fr": "Inchangé",
+                "de": "Unverändert",
+                "es": "Sin cambios"
+              }
+            },
+            {
+              "value": "on",
+              "label": {
+                "en": "Switch on",
+                "fr": "Allumer",
+                "de": "Einschalten",
+                "es": "Encender"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Switch off",
+                "fr": "Éteindre",
+                "de": "Ausschalten",
+                "es": "Apagar"
+              }
+            }
+          ]
+        },
+        {
+          "key": "operating_mode",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Operating mode",
+            "fr": "Mode de fonctionnement",
+            "de": "Betriebsart",
+            "es": "Modo de funcionamiento"
+          },
+          "options": [
+            {
+              "value": "manual",
+              "label": {
+                "en": "Manual",
+                "fr": "Manuel",
+                "de": "Manuell",
+                "es": "Manual"
+              }
+            },
+            {
+              "value": "auto",
+              "label": {
+                "en": "Automatic",
+                "fr": "Automatique",
+                "de": "Automatik",
+                "es": "Automático"
+              }
+            },
+            {
+              "value": "comfort",
+              "label": {
+                "en": "Comfort",
+                "fr": "Confort",
+                "de": "Komfort",
+                "es": "Confort"
+              }
+            }
+          ]
+        },
+        {
+          "key": "target_temperature",
+          "type": "number",
+          "required": false,
+          "min": 14,
+          "max": 28,
+          "label": {
+            "en": "Set point (°C)",
+            "fr": "Consigne (°C)",
+            "de": "Solltemperatur (°C)",
+            "es": "Consigna (°C)"
+          },
+          "description": {
+            "en": "14 to 28 °C, whole degrees.",
+            "fr": "14 à 28 °C, en degrés entiers.",
+            "de": "14 bis 28 °C, ganze Grad.",
+            "es": "De 14 a 28 °C, grados enteros."
+          }
+        },
+        {
+          "key": "heating_power",
+          "type": "number",
+          "required": false,
+          "min": 30,
+          "max": 100,
+          "label": {
+            "en": "Heating power (%)",
+            "fr": "Puissance de chauffe (%)",
+            "de": "Heizleistung (%)",
+            "es": "Potencia de calefacción (%)"
+          },
+          "description": {
+            "en": "Manual mode: 30 to 100 %, by steps of 10.",
+            "fr": "Mode manuel : 30 à 100 %, par pas de 10.",
+            "de": "Manueller Betrieb: 30 bis 100 %, in Zehnerschritten.",
+            "es": "Modo manual: de 30 a 100 %, de 10 en 10."
+          }
+        }
+      ]
+    }
+  ]
+}
